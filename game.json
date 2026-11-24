@@ -1,0 +1,8 @@
+{
+  "meta": { "title": "Crypt of the Reforged", "version": 1, "startScene": "room1", "theme": "crypt" },
+  "variables": {},
+  "entityTypes": {},
+  "scenes": [ { "id": "room1", "size": [320, 240], "entities": [] } ],
+  "rules": [],
+  "ui": []
+}
