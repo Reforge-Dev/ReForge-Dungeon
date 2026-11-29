@@ -1,4 +1,2 @@
-/* Theme overrides only: CSS variables from vendor/reforge-engine.css. No layout hacks, no game logic. */
-:root {
-}
-body { margin: 0; background: #0b0b10; }
+:root { --rf-ink: #141923; --rf-bone: #f0e3c9; --rf-ember: #d3ab70; --rf-ghost: #b6c6ba; --rf-line: #655646; --rf-font-ui: Georgia, serif; }
+body { margin: 0; background: #10121a; }

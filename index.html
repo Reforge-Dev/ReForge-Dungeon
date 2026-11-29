@@ -9,11 +9,29 @@
 </head>
 <body>
   <canvas id="game"></canvas>
+  <audio id="ambience" src="assets/audio/ambience.wav" preload="none" loop></audio>
   <script type="module">
-    // The ONLY script in this repo: the game itself is game.json.
+    // Host bootstrap only: gameplay remains entirely in game.json.
     import { createGame } from "./vendor/reforge-engine.js";
     const res = await fetch("game.json");
-    createGame(await res.json(), document.getElementById("game"), { assetBase: "./" }).start();
+    const game = createGame(await res.json(), document.getElementById("game"), { assetBase: "./" });
+    // Generic browser audio output for the shared engine's public sound event.
+    game.on("sound", ({ sound }) => {
+      const audio = new Audio(sound);
+      audio.volume = 0.55;
+      audio.play().catch(() => {});
+    });
+    const ambience = document.getElementById("ambience");
+    ambience.volume = 0.28;
+    const unlockAudio = () => {
+      ambience.play().then(() => {
+        window.removeEventListener("pointerdown", unlockAudio);
+        window.removeEventListener("keydown", unlockAudio);
+      }).catch(() => {});
+    };
+    window.addEventListener("pointerdown", unlockAudio);
+    window.addEventListener("keydown", unlockAudio);
+    game.start();
   </script>
 </body>
 </html>
