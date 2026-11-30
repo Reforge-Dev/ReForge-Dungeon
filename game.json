@@ -7363,20 +7363,20 @@
         {
           "type": "wall",
           "x": 112,
-          "y": 53,
+          "y": 40,
           "components": {
             "shape": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "collider": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "sprite": {
               "image": "assets/stone-2-24x72.svg",
               "w": 24,
-              "h": 56,
+              "h": 32,
               "layer": 0
             }
           }
@@ -7384,20 +7384,20 @@
         {
           "type": "wall",
           "x": 112,
-          "y": 187,
+          "y": 200,
           "components": {
             "shape": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "collider": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "sprite": {
               "image": "assets/stone-2-24x72.svg",
               "w": 24,
-              "h": 56,
+              "h": 32,
               "layer": 0
             }
           }
@@ -20924,20 +20924,20 @@
         {
           "type": "wall",
           "x": 112,
-          "y": 53,
+          "y": 54,
           "components": {
             "shape": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "collider": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "sprite": {
               "image": "assets/stone-2-24x72.svg",
               "w": 24,
-              "h": 56,
+              "h": 32,
               "layer": 0
             }
           }
@@ -20945,20 +20945,20 @@
         {
           "type": "wall",
           "x": 112,
-          "y": 187,
+          "y": 186,
           "components": {
             "shape": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "collider": {
               "w": 24,
-              "h": 56
+              "h": 32
             },
             "sprite": {
               "image": "assets/stone-2-24x72.svg",
               "w": 24,
-              "h": 56,
+              "h": 32,
               "layer": 0
             }
           }
@@ -21082,19 +21082,19 @@
         {
           "type": "wall",
           "x": 170,
-          "y": 57,
+          "y": 55,
           "components": {
             "shape": {
-              "w": 44,
+              "w": 32,
               "h": 16
             },
             "collider": {
-              "w": 44,
+              "w": 32,
               "h": 16
             },
             "sprite": {
               "image": "assets/stone-2-24x72.svg",
-              "w": 44,
+              "w": 32,
               "h": 16,
               "layer": 0
             }
@@ -21103,19 +21103,19 @@
         {
           "type": "wall",
           "x": 170,
-          "y": 183,
+          "y": 185,
           "components": {
             "shape": {
-              "w": 44,
+              "w": 32,
               "h": 16
             },
             "collider": {
-              "w": 44,
+              "w": 32,
               "h": 16
             },
             "sprite": {
               "image": "assets/stone-2-24x72.svg",
-              "w": 44,
+              "w": 32,
               "h": 16,
               "layer": 0
             }
@@ -42488,15 +42488,69 @@
           "value": "Crypt conquered!"
         },
         {
+          "do": "setVar",
+          "var": "paused",
+          "value": 1
+        },
+        {
+          "do": "setProp",
+          "target": "player",
+          "prop": "mover.speed",
+          "value": 0
+        },
+        {
+          "do": "setProp",
+          "target": "skeleton",
+          "prop": "ai.speed",
+          "value": 0
+        },
+        {
+          "do": "setProp",
+          "target": "ghost",
+          "prop": "ai.speed",
+          "value": 0
+        },
+        {
+          "do": "setProp",
+          "target": "ghost",
+          "prop": "ai.mode",
+          "value": "flee"
+        },
+        {
+          "do": "setProp",
+          "target": "boss",
+          "prop": "ai.speed",
+          "value": 0
+        },
+        {
+          "do": "destroy",
+          "target": "strike-warning"
+        },
+        {
+          "do": "destroy",
+          "target": "rock-impact"
+        },
+        {
+          "do": "destroy",
+          "target": "magic-impact"
+        },
+        {
+          "do": "stopTimer",
+          "id": "hazard-warning",
+          "target": "player"
+        },
+        {
+          "do": "stopTimer",
+          "id": "hazard-impact",
+          "target": "player"
+        },
+        {
           "do": "openPanel",
           "id": "victory"
         },
         {
           "do": "playSound",
           "sound": "assets/audio/victory.wav"
-        },
-        {
-          "do": "win"
         }
       ]
     },
@@ -47051,6 +47105,61 @@
           "sound": "assets/audio/menu.wav"
         }
       ]
+    },
+    {
+      "id": "victory-return-selector",
+      "when": {
+        "event": "click",
+        "target": "victory-select"
+      },
+      "if": [
+        {
+          "cond": "varEq",
+          "var": "paused",
+          "value": 1
+        },
+        {
+          "cond": "varEq",
+          "var": "finished",
+          "value": 1
+        }
+      ],
+      "then": [
+        {
+          "do": "closePanel",
+          "id": "pause-menu"
+        },
+        {
+          "do": "closePanel",
+          "id": "victory"
+        },
+        {
+          "do": "closePanel",
+          "id": "defeat"
+        },
+        {
+          "do": "setVar",
+          "var": "paused",
+          "value": 0
+        },
+        {
+          "do": "setVar",
+          "var": "level",
+          "value": 0
+        },
+        {
+          "do": "stopTimer",
+          "id": "hurt-cooldown"
+        },
+        {
+          "do": "changeScene",
+          "scene": "level-select"
+        },
+        {
+          "do": "playSound",
+          "sound": "assets/audio/menu.wav"
+        }
+      ]
     }
   ],
   "ui": [
@@ -47622,8 +47731,19 @@
       "widget": "modal",
       "id": "victory",
       "title": "Crypt conquered!",
-      "text": "You escaped the entrance, survived the halls, and defeated the Warden. Reload to play again.",
-      "hidden": true
+      "text": "Level {level} — {levelName} conquered!",
+      "hidden": true,
+      "children": [
+        {
+          "widget": "text",
+          "text": "Choose another descent."
+        },
+        {
+          "widget": "button",
+          "id": "victory-select",
+          "label": "LEVEL SELECT"
+        }
+      ]
     },
     {
       "widget": "modal",
